@@ -1,0 +1,33 @@
+# Code only. The wardrobe itself (photos, catalogue, database) lives with the
+# person who uses it and is never committed: pulling an update must not touch it.
+
+# photos and everything made from them
+raw-images/
+raw-images-mvp/
+processed/
+uploads/
+tmp/
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.HEIC
+*.gif
+
+# the person's own data
+data/
+
+# environments, dependencies, build output
+.venv/
+web/node_modules/
+web/dist/
+build/
+rembg/
+python/
+__pycache__/
+*.pyc
+
+# system files
+.DS_Store
+Thumbs.db

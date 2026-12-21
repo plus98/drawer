@@ -1,0 +1,32 @@
+# Drawer (کمد من)
+
+A personal wardrobe app in Persian: photos of clothes become transparent,
+real-size cut-outs; the app suggests outfits by colour, warmth, formality and
+weather, and keeps saved outfits and what was worn.
+
+- `web/`: the interface (React + Vite + Tailwind, VibeFarsi components, RTL)
+- `app/server.py`: local server and API (Python standard library, SQLite)
+- `app/launch.py`: starts the server and opens the browser
+- `tools/`: the image pipeline (cut-out, sizing from the 40 cm hanger, catalogue)
+
+No photos or wardrobe data are in this repository: they stay on the computer
+that uses the app (`processed/`, `uploads/`, `data/`).
+
+## Develop
+
+```sh
+uv venv .venv && uv pip install -r tools/requirements.txt   # image pipeline
+cd web && npm install && npm run build && cd ..
+python3 app/launch.py                                       # http://localhost:8765
+```
+
+`npm run dev` in `web/` serves the UI with hot reload and proxies `/api` and
+`/processed` to the Python server.
+
+Adding photos in bulk: `tools/source_jpgs.py`, `tools/process_images.py`, tag
+with `tools/TAGGING.md`, then `tools/build_catalog.py`.
+
+## Windows
+
+`tools/make_windows_bundle.py` builds a portable zip (Python, packages, cut-out
+models, app and data) for a Windows PC: unzip, double-click `Start.bat`.
