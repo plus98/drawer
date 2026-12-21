@@ -30,3 +30,14 @@ with `tools/TAGGING.md`, then `tools/build_catalog.py`.
 
 `tools/make_windows_bundle.py` builds a portable zip (Python, packages, cut-out
 models, app and data) for a Windows PC: unzip, double-click `Start.bat`.
+
+Installed copies update themselves: each start, `app/update.py` checks the
+latest GitHub Release and replaces only the code (never `processed/`,
+`uploads/` or `data/`). To ship a change:
+
+```sh
+git tag v1.0.1 && git push origin main v1.0.1
+```
+
+`.github/workflows/release.yml` then builds `Kamad-update.zip` and publishes the
+release. A change that needs new Python packages needs a new full bundle.

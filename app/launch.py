@@ -6,18 +6,20 @@ in the Windows bundle; it works the same anywhere:
 
 If the app is already running (a second double-click), it only opens the
 browser. If the usual port is taken by another program, it uses the next one.
+An installed copy first updates itself from GitHub (app/update.py).
 """
 
 import json
 import socket
+import subprocess
 import sys
 import threading
 import urllib.request
 import webbrowser
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # the Windows bundle's Python adds nothing by itself
-import server  # noqa: E402
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))  # the Windows bundle's Python adds nothing by itself
 
 PORTS = range(8765, 8776)
 
@@ -37,6 +39,7 @@ def busy(port):
 
 
 def main():
+    updated = False
     for port in PORTS:
         url = f"http://localhost:{port}/"
         if ours(port):
@@ -45,6 +48,11 @@ def main():
             return
         if busy(port):
             continue
+        if not updated:
+            # In its own process, so the new code is what gets imported below.
+            subprocess.run([sys.executable, "-X", "utf8", str(HERE / "update.py")], check=False)
+            updated = True
+        import server  # noqa: E402  (after the update)
         try:
             httpd = server.make_server("127.0.0.1", port)
         except OSError:

@@ -12,9 +12,11 @@ and the two cut-out models in ~/.rembg/models/ (or $REMBG_HOME/models/).
 Output: build/Kamad/ and build/Kamad-windows.zip (or build/Kamad-update.zip).
 
 The full bundle carries a copy of processed/, data/wardrobe.db and uploads/: from
-then on the copy on the Windows PC is the real wardrobe. To update the app there
-later, send the --app-only zip and have it unzipped over the old folder; it holds
-no data, so their edits, outfits and photos stay.
+then on the copy on the Windows PC is the real wardrobe. It updates its code by
+itself from GitHub Releases (app/update.py); a release is the --app-only zip,
+built by .github/workflows/release.yml when a tag like v1.2.0 is pushed. It holds
+no data, so their edits, outfits and photos stay. Releases that need new Python
+packages need a new full bundle.
 
   curl -fLO --output-dir build/cache https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip
   uv pip install --target build/cache/site-packages --python-platform x86_64-pc-windows-msvc \\
@@ -27,6 +29,7 @@ import argparse
 import os
 import shutil
 import sqlite3
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -67,13 +70,15 @@ http://localhost:8765
 • افزودن لباس با «دوربُری خودکار» حدود یک دقیقه طول می‌کشد. پنجره‌ی سیاه را نبندید.
 • دوربُری خودکار برای عکس‌هایی است که روی بخارگیر و چوب‌لباسی ۴۰ سانتی گرفته شده‌اند.
 • به اینترنت نیازی نیست (جز دکمه‌ی «هوای محل من»).
+• به‌روزرسانی خودکار است: هر بار که «Start.bat» را باز می‌کنید، اگر اینترنت وصل باشد و نسخه‌ی تازه‌ای آمده باشد،
+  کمد خودش را به‌روز می‌کند. لباس‌ها، ست‌ها و عکس‌های شما دست نمی‌خورند.
 """
 
 
 def copy_app(out: Path):
     """The code: server, launcher, pipeline tools and the built web app."""
     (out / "app").mkdir(parents=True, exist_ok=True)
-    for f in ("server.py", "launch.py"):
+    for f in ("server.py", "launch.py", "update.py"):
         shutil.copy2(ROOT / "app" / f, out / "app" / f)
     (out / "tools").mkdir(exist_ok=True)
     for f in ("add_photo.py", "process_images.py", "build_catalog.py", "source_jpgs.py", "TAGGING.md"):
@@ -140,15 +145,27 @@ def zip_dir(folder: Path, target: Path):
                 z.write(path, path.relative_to(folder.parent).as_posix(), compress_type=kind, compresslevel=6)
 
 
+def current_version():
+    """The latest tag (e.g. v1.2.0); the installed copy compares it with GitHub's latest release."""
+    try:
+        return subprocess.run(["git", "describe", "--tags", "--abbrev=0"], cwd=ROOT, capture_output=True,
+                              text=True, check=True).stdout.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return "v0.0.0"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--app-only", action="store_true", help="only the code, to update an installed copy")
+    ap.add_argument("--version", help="version to stamp, e.g. v1.2.0 (default: the latest git tag)")
     args = ap.parse_args()
 
     out = BUILD / ("Kamad-update" if args.app_only else "Kamad") / "Kamad"
     shutil.rmtree(out.parent, ignore_errors=True)
     out.mkdir(parents=True)
     copy_app(out)
+    version = args.version or current_version()
+    (out / "VERSION").write_text(version + "\n", encoding="utf-8")
     if not args.app_only:
         copy_python(out)
         copy_models(out)
@@ -158,6 +175,7 @@ def main():
     target = BUILD / ("Kamad-update.zip" if args.app_only else "Kamad-windows.zip")
     zip_dir(out, target)
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
+    print(f"version {version}")
     print(f"{out} ({size / 1e6:.0f} MB unzipped)\n{target} ({target.stat().st_size / 1e6:.0f} MB)")
     print(f"longest path inside: {longest} characters (Windows' limit is 260 including the folder it's unzipped to)")
 
