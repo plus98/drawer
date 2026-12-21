@@ -7,6 +7,10 @@ in the Windows bundle; it works the same anywhere:
 If the app is already running (a second double-click), it only opens the
 browser. If the usual port is taken by another program, it uses the next one.
 An installed copy first updates itself from GitHub (app/update.py).
+
+It listens on the home network too, so a phone or iPad on the same Wi-Fi can
+open it (the app's «روی گوشی» button shows the address and a QR code). There is
+no password: anyone on that Wi-Fi can open it. --local-only turns this off.
 """
 
 import json
@@ -39,6 +43,7 @@ def busy(port):
 
 
 def main():
+    host = "127.0.0.1" if "--local-only" in sys.argv else "0.0.0.0"
     updated = False
     for port in PORTS:
         url = f"http://localhost:{port}/"
@@ -54,11 +59,14 @@ def main():
             updated = True
         import server  # noqa: E402  (after the update)
         try:
-            httpd = server.make_server("127.0.0.1", port)
+            httpd = server.make_server(host, port)
         except OSError:
             continue
         print("=" * 56)
         print(f"  Wardrobe is running at {url}")
+        if host == "0.0.0.0":
+            for ip in server.lan_addresses()[:1]:
+                print(f"  On a phone on the same Wi-Fi: http://{ip}:{port}/")
         print("  Keep this window open while you use it.")
         print("  Close this window to stop the wardrobe.")
         print("=" * 56)

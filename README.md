@@ -26,6 +26,14 @@ python3 app/launch.py                                       # http://localhost:8
 Adding photos in bulk: `tools/source_jpgs.py`, `tools/process_images.py`, tag
 with `tools/TAGGING.md`, then `tools/build_catalog.py`.
 
+## Phone and iPad
+
+`app/launch.py` listens on the home network as well (`--local-only` to stop
+that), so a phone or iPad on the same Wi-Fi can open the app and add it to the
+home screen (`web/public/manifest.webmanifest`, icons from `tools/make_icons.py`).
+The «روی گوشی» button, shown only on the computer itself, gives the address and
+a QR code. There is no login: anyone on that Wi-Fi can open it.
+
 ## Windows
 
 `tools/make_windows_bundle.py` builds a portable zip (Python, packages, cut-out

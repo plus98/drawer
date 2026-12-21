@@ -16,8 +16,10 @@ Data:
 """
 
 import argparse
+import ipaddress
 import json
 import os
+import socket
 import sqlite3
 import subprocess
 import sys
@@ -78,6 +80,29 @@ CREATE TABLE IF NOT EXISTS feedback (
 """
 
 DB_LOCK = threading.Lock()
+
+
+def lan_addresses():
+    """This computer's addresses on the home network, most likely first: the one
+    on the default route, then any other private IPv4 (VPN and virtual adapters
+    can add extra ones)."""
+    found = []
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("10.255.255.255", 1))  # no packet is sent; this only picks the route
+            found.append(s.getsockname()[0])
+    except OSError:
+        pass
+    try:
+        found += socket.gethostbyname_ex(socket.gethostname())[2]
+    except OSError:
+        pass
+    out = []
+    for ip in found:
+        a = ipaddress.ip_address(ip)
+        if a.is_private and not a.is_loopback and not a.is_link_local and ip not in out:
+            out.append(ip)
+    return out
 
 
 def now():
@@ -149,6 +174,7 @@ class Handler(SimpleHTTPRequestHandler):
         ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
         ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".woff": "font/woff", ".ico": "image/x-icon",
+        ".webmanifest": "application/manifest+json",
     }
 
     def log_request(self, code="-", size="-"):
@@ -280,6 +306,14 @@ class Handler(SimpleHTTPRequestHandler):
     def api_get_health(self, _conn, _id, _body):
         """Lets the launcher tell this app apart from anything else on the port."""
         return {"app": "wardrobe"}
+
+    def api_get_network(self, _conn, _id, _body):
+        """Where a phone on the same Wi-Fi can open the app (empty if this server
+        only listens on this computer)."""
+        host, port = self.server.server_address[:2]
+        local_only = host not in ("0.0.0.0", "")
+        urls = [] if local_only else [f"http://{ip}:{port}/" for ip in lan_addresses()]
+        return {"urls": urls, "local_only": local_only}
 
     def api_get_items(self, conn, _id, _body):
         return load_items(conn)

@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { BottomNav } from "@/components/ui/bottom-nav";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PhoneButton } from "./components/PhoneDialog";
 import { store, load, useStore } from "./lib/store";
 import { Today } from "./views/Today";
 import { Closet } from "./views/Closet";
@@ -77,6 +78,7 @@ export default function App() {
               </a>
             ))}
           </nav>
+          <PhoneButton />
         </div>
       </header>
       <main className="mx-auto max-w-7xl px-4 pt-6 pb-24 md:pb-12">{view}</main>
