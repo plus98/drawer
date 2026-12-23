@@ -2,7 +2,7 @@
 // version number React subscribes to: any change re-renders the screen.
 
 import { useSyncExternalStore } from "react";
-import type { Item, OutfitIds, SavedOutfit, Slot, Wear } from "../types";
+import type { CatalogStatus, Item, OutfitIds, SavedOutfit, Slot, Wear } from "../types";
 import { SLOTS, outfitKey, type Occasion, type Weather, type ScoreOpts, type Personal } from "./scoring";
 import { bySlot, slotOf } from "./recommend";
 
@@ -21,6 +21,8 @@ export const store = {
   saved: [] as SavedOutfit[],
   wears: [] as Wear[],
   feedback: {} as Record<string, number>,
+  /** Catalogue images: the background job and whether a key is saved. */
+  catalog: null as CatalogStatus | null,
   // Today's context, remembered between visits.
   context: (JSON.parse(localStorage.getItem("context") || "null") as Context | null) ?? { weather: "mild", occasion: "casual", temp: null, tempDay: null },
   // The outfit being built, kept while moving between screens.
@@ -28,6 +30,8 @@ export const store = {
     outfit: { outer: null, top: null, bottom: null, dress: null } as OutfitIds,
     locks: new Set<Slot>(),
     memory: { top: null as string | null, bottom: null as string | null },
+    /** Top drawn behind the bottom (tucked in), remembered between visits. */
+    tucked: localStorage.getItem("tucked") === "1",
   },
 };
 
@@ -47,6 +51,12 @@ export const useStore = () => useSyncExternalStore(subscribe, () => version);
 export function todayISO(d = new Date()) {
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export function setTucked(tucked: boolean) {
+  store.builder.tucked = tucked;
+  localStorage.setItem("tucked", tucked ? "1" : "0");
+  changed();
 }
 
 export function setContext(patch: Partial<Context>) {
@@ -80,6 +90,7 @@ export async function load() {
     ]);
     indexItems(items);
     Object.assign(store, { saved, wears, feedback, loaded: true, error: null });
+    void watchCatalog();
   } catch {
     store.error = "به سرور وصل نشد. «python3 app/server.py» را اجرا کنید و صفحه را دوباره باز کنید.";
   }
@@ -116,6 +127,20 @@ export async function updateItem(id: string, changes: Partial<Item>) {
   return item;
 }
 
+/** Make two pieces one set (a suit), or take them apart again. Saved on both, so
+ *  either side can undo it. */
+export async function linkSet(a: string, b: string, on: boolean) {
+  const next = (id: string, other: string) => {
+    const cur = store.byId.get(id)?.set_with || [];
+    return on ? [...new Set([...cur, other])] : cur.filter((x) => x !== other);
+  };
+  const [na, nb] = [next(a, b), next(b, a)];
+  await updateItem(a, { set_with: na });
+  await updateItem(b, { set_with: nb });
+  await refreshItems(); // the server shows links on both sides
+  changed();
+}
+
 export async function saveOutfit(name: string, ids: OutfitIds, score: number) {
   const o = await api<SavedOutfit>("POST", "/api/outfits", { name, slots: ids, score });
   store.saved = [o, ...store.saved];
@@ -150,6 +175,7 @@ async function photoRequest(method: string, path: string, body?: File): Promise<
   if (!res.ok) throw new Error(data.error || `${res.status}`);
   indexItems(data.items);
   changed();
+  void watchCatalog(); // a new photo gets its catalogue image in the background
   return data;
 }
 
@@ -188,3 +214,56 @@ export async function setFeedback(ids: OutfitIds, verdict: -1 | 0 | 1) {
   else store.feedback[key] = verdict;
   changed();
 }
+
+// ---------- catalogue images ----------
+let watching = false;
+
+/** Follow the catalogue-image job until it stops; finished items show up as they're made. */
+export async function watchCatalog() {
+  if (watching) return;
+  watching = true;
+  try {
+    let seen = -1;
+    for (;;) {
+      const st = await api<CatalogStatus>("GET", "/api/catalog");
+      const progress = st.done + st.failed;
+      // The server rebuilds the catalogue every few seconds; fetch it when something finished.
+      if (seen >= 0 && (progress !== seen || !st.running)) await refreshItems();
+      seen = progress;
+      store.catalog = st;
+      changed();
+      if (!st.running) break;
+      await new Promise((r) => setTimeout(r, 2500));
+    }
+  } catch {
+    /* the server is gone; the next load starts watching again */
+  } finally {
+    watching = false;
+  }
+}
+
+/** Make catalogue images: every item without one, or a new try for some. */
+export async function startCatalog(what: { missing?: boolean; redo?: string[] }) {
+  const res = await fetch("/api/catalog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(what) });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `${res.status}`);
+  await new Promise((r) => setTimeout(r, 300));
+  void watchCatalog();
+}
+
+/** Save the GapGPT key ("" removes it). Throws "key_refused" if GapGPT refuses it. */
+export async function saveGapgptKey(key: string) {
+  const res = await fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gapgpt_api_key: key }) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `${res.status}`);
+  if (store.catalog) store.catalog = { ...store.catalog, has_key: Boolean(data.gapgpt_key) };
+  changed();
+  return data as { gapgpt_key: boolean; key_hint: string | null; checked: boolean | null };
+}
+
+export const getSettings = () => api<{ gapgpt_key: boolean; key_hint: string | null }>("GET", "/api/settings");
+
+/** Whether this item's catalogue image is being made (or waiting to be). */
+export const catalogPending = (id: string) => {
+  const c = store.catalog;
+  return Boolean(c && c.running && (c.queue.includes(id) || (c.missing_queued && !store.byId.get(id)?.ai)));
+};

@@ -16,9 +16,16 @@ tmp/
 *.gif
 # ...except the app's own icons (home screen, browser tab), drawn by tools/make_icons.py
 !web/public/*.png
+# generated example garments for the «خرید» page (not the person's clothes)
+!web/public/shop/
+!web/public/shop/*.webp
+
+# secrets (API keys)
+.env
+.env.*
 
 # the person's own data
-data/
+/data/
 
 # environments, dependencies, build output
 .venv/

@@ -114,7 +114,11 @@ function styleRules(pieces: Item[], add: Add) {
     }
   }
 
-  // 4. Light/dark balance between upper and lower half.
+  // 4. Pieces made to be worn together (a suit).
+  const set = pieces.find((p) => pieces.some((q) => q !== p && (p.set_with || []).includes(q.id)));
+  if (set) add(1.5, true, "تکه‌های یک ست‌اند");
+
+  // 5. Light/dark balance between upper and lower half.
   const upper = pieces.find((p) => p.slot === "top" && p.layer !== "outer");
   const lower = pieces.find((p) => p.slot === "bottom");
   if (upper && lower) {

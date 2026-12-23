@@ -4,6 +4,7 @@
 Sources, per item id:
   processed/meta/<id>.json   what the item is (tags written by the tagging agents)
   processed/manifest.json    what the image pipeline measured (cutout, colours, real size)
+  processed/ai/index.json    catalogue images made by an image model (tools/catalog_image.py)
   processed/items.json       the previous catalogue: human review fields are kept
 It also writes small WebP thumbnails to processed/thumbs/ for grids.
 
@@ -95,6 +96,35 @@ def build(root: Path, quiet=False):
             out["original"] = f"{root.name}/source-jpg/{original.name}"
         return out
 
+    ai_path = root / "ai" / "index.json"
+    ai_index = json.loads(ai_path.read_text(encoding="utf-8")) if ai_path.exists() else {}
+
+    def catalog_image(i):
+        """The model's ironed, front-view version of photo i, if it was made from the
+        current photo. Its length is the garment's measured length; its width comes
+        from the model's picture (the hanging garment is narrower than when ironed)."""
+        e, m = ai_index.get(i), manifest[i]
+        if not e or e.get("source_image") != m.get("image") or not (root / e["image"]).exists():
+            return None
+        stem = Path(e["image"]).stem
+        thumb = Path("thumbs") / f"ai-{stem}.webp"
+        make_thumb(root / e["image"], root / thumb)
+        v = int((root / e["image"]).stat().st_mtime)  # same file name after a new try: make browsers fetch it
+        out = {"image": f"{root.name}/{e['image']}?v={v}", "thumb": f"{root.name}/{thumb.as_posix()}?v={v}",
+               "size_cm": None, "canvas_cm": None, "created": e.get("created")}
+        if m.get("size_cm") and e.get("aspect"):
+            h = m["size_cm"]["h"]
+            got = (e.get("measured") or {}).get("h")
+            # The cut-out's length often includes part of the steamer below the garment;
+            # a vision model's box around the garment alone is better, unless the person
+            # typed the length. It can only be shorter than the cut-out, not much longer.
+            if got and (m.get("scale") or {}).get("method") != "typed" and 0.35 * h <= got <= 1.08 * h:
+                h = got
+            w = round(h * e["aspect"], 1)
+            out["size_cm"] = {"w": w, "h": h}
+            out["canvas_cm"] = round(max(w, h) / e.get("occupancy", 0.88), 1)
+        return out
+
     items, missing = [], []
     for group in garment_groups(metas):
         ready = [i for i in group if images(i)]
@@ -113,6 +143,7 @@ def build(root: Path, quiet=False):
             "size_cm": m.get("size_cm"),
             "canvas_cm": m.get("canvas_cm"),
             "scale": m.get("scale"),
+            "ai": catalog_image(main_id),
             "views": [{"id": i, "view": metas[i].get("view"), **images(i)} for i in sorted(ready) if i != main_id],
         }
         old = previous.get(main_id, {})
@@ -122,7 +153,9 @@ def build(root: Path, quiet=False):
         items.append(item)
     items.sort(key=lambda it: it["id"])
 
-    catalog_path.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp = catalog_path.with_suffix(".tmp")  # atomic: the server may be reading it
+    tmp.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(catalog_path)
     if not quiet:
         photos = sum(1 + len(i["views"]) for i in items)
         print(f"{len(items)} items from {photos} photos → {catalog_path}")

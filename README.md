@@ -26,6 +26,17 @@ python3 app/launch.py                                       # http://localhost:8
 Adding photos in bulk: `tools/source_jpgs.py`, `tools/process_images.py`, tag
 with `tools/TAGGING.md`, then `tools/build_catalog.py`.
 
+## Catalogue images
+
+`tools/catalog_image.py` asks an image model (GapGPT, `gapgpt/qwen-image-2.1`,
+about $0.005 an image) for an ironed, front-view, white-background version of
+each garment, with a prompt per kind of garment. Results go to `processed/ai/`;
+`build_catalog.py` sizes them to the garment's measured length (the width comes
+from the model's picture). The app shows them by default and keeps the real
+photo one tap away (`photo_pref`). From the app: «کمد» → «عکس کاتالوگی»; new
+photos get one automatically. The key is saved in `data/settings.json` by the
+app, or read from `GAPGPT_API_KEY` in `.env` (ignored by git) when developing.
+
 ## Phone and iPad
 
 `app/launch.py` listens on the home network as well (`--local-only` to stop

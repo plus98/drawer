@@ -1,0 +1,1067 @@
+[
+ {
+  "id": "top-white-shirt",
+  "slot": "top",
+  "layer": "base",
+  "name": "شومیز سفید ساده",
+  "category": "شومیز",
+  "colors": {
+   "primary": {
+    "name": "سفید",
+    "hex": "#f4f2ec"
+   },
+   "family": "white",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 72,
+  "prompt": "a women's crisp white cotton poplin button-down shirt, long sleeves, classic collar"
+ },
+ {
+  "id": "top-black-turtleneck",
+  "slot": "top",
+  "layer": "base",
+  "name": "یقه‌اسکی بافت نازک مشکی",
+  "category": "بافت",
+  "colors": {
+   "primary": {
+    "name": "مشکی",
+    "hex": "#1d1d1f"
+   },
+   "family": "black",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 3,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 62,
+  "prompt": "a women's black fine-knit turtleneck sweater, long sleeves, slim fit"
+ },
+ {
+  "id": "top-cream-cable",
+  "slot": "top",
+  "layer": "base",
+  "name": "بافت گیس‌باف کرم",
+  "category": "بافت",
+  "colors": {
+   "primary": {
+    "name": "کرم",
+    "hex": "#e9dfc8"
+   },
+   "family": "beige",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 4,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 64,
+  "prompt": "a women's cream chunky cable-knit crew-neck sweater, long sleeves"
+ },
+ {
+  "id": "top-camel-knit",
+  "slot": "top",
+  "layer": "base",
+  "name": "بافت یقه‌گرد شتری",
+  "category": "بافت",
+  "colors": {
+   "primary": {
+    "name": "شتری",
+    "hex": "#b98a5a"
+   },
+   "family": "beige",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 3,
+  "seasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 62,
+  "prompt": "a women's camel brown fine-knit crew-neck sweater, long sleeves"
+ },
+ {
+  "id": "top-breton",
+  "slot": "top",
+  "layer": "base",
+  "name": "تی‌شرت راه‌راه سرمه‌ای و سفید",
+  "category": "تی‌شرت",
+  "colors": {
+   "primary": {
+    "name": "سرمه‌ای",
+    "hex": "#26304f"
+   },
+   "family": "navy",
+   "is_neutral": true
+  },
+  "pattern": "striped",
+  "formality": 2,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "length_cm": 64,
+  "prompt": "a women's breton striped long-sleeve top, white with navy horizontal stripes, boat neck"
+ },
+ {
+  "id": "top-grey-tee",
+  "slot": "top",
+  "layer": "base",
+  "name": "تی‌شرت طوسی ملانژ",
+  "category": "تی‌شرت",
+  "colors": {
+   "primary": {
+    "name": "طوسی",
+    "hex": "#a7a7a9"
+   },
+   "family": "grey",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 1,
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "length_cm": 64,
+  "prompt": "a women's heather grey cotton crew-neck t-shirt, short sleeves, relaxed fit"
+ },
+ {
+  "id": "top-ivory-silk",
+  "slot": "top",
+  "layer": "base",
+  "name": "بلوز ساتن شیری",
+  "category": "بلوز",
+  "colors": {
+   "primary": {
+    "name": "شیری",
+    "hex": "#efe6d4"
+   },
+   "family": "white",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 1,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 66,
+  "prompt": "a women's ivory silk satin blouse, long sleeves, soft V-neck, no buttons visible"
+ },
+ {
+  "id": "top-sage-blouse",
+  "slot": "top",
+  "layer": "base",
+  "name": "بلوز سبز مریمی",
+  "category": "بلوز",
+  "colors": {
+   "primary": {
+    "name": "سبز مریمی",
+    "hex": "#9caf88"
+   },
+   "family": "green",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "length_cm": 66,
+  "prompt": "a women's sage green crepe blouse, long sleeves, round neck"
+ },
+ {
+  "id": "top-burgundy-knit",
+  "slot": "top",
+  "layer": "base",
+  "name": "بافت زرشکی",
+  "category": "بافت",
+  "colors": {
+   "primary": {
+    "name": "زرشکی",
+    "hex": "#6d1f2c"
+   },
+   "family": "red",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 3,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 62,
+  "prompt": "a women's burgundy wine-red ribbed knit sweater, long sleeves, crew neck"
+ },
+ {
+  "id": "top-lightblue-oxford",
+  "slot": "top",
+  "layer": "base",
+  "name": "پیراهن آکسفورد آبی روشن",
+  "category": "پیراهن مردانه",
+  "colors": {
+   "primary": {
+    "name": "آبی روشن",
+    "hex": "#a9c3e0"
+   },
+   "family": "blue",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 72,
+  "prompt": "a women's light blue oxford cotton button-down shirt, long sleeves"
+ },
+ {
+  "id": "top-terracotta",
+  "slot": "top",
+  "layer": "base",
+  "name": "بلوز آجری",
+  "category": "بلوز",
+  "colors": {
+   "primary": {
+    "name": "آجری",
+    "hex": "#b5563a"
+   },
+   "family": "orange",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "length_cm": 64,
+  "prompt": "a women's terracotta rust-orange linen blouse, three-quarter sleeves, round neck"
+ },
+ {
+  "id": "bottom-dark-jeans",
+  "slot": "bottom",
+  "layer": null,
+  "name": "جین راسته سرمه‌ای تیره",
+  "category": "شلوار جین",
+  "colors": {
+   "primary": {
+    "name": "سرمه‌ای تیره",
+    "hex": "#1f2a44"
+   },
+   "family": "navy",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's straight-leg dark indigo denim jeans, mid-rise, plain, no rips"
+ },
+ {
+  "id": "bottom-light-wide-jeans",
+  "slot": "bottom",
+  "layer": null,
+  "name": "جین گشاد آبی روشن",
+  "category": "شلوار جین",
+  "colors": {
+   "primary": {
+    "name": "آبی روشن",
+    "hex": "#9db4cf"
+   },
+   "family": "blue",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's wide-leg light wash blue denim jeans, high-rise"
+ },
+ {
+  "id": "bottom-black-tailored",
+  "slot": "bottom",
+  "layer": null,
+  "name": "شلوار پارچه‌ای مشکی خط‌دار",
+  "category": "شلوار",
+  "colors": {
+   "primary": {
+    "name": "مشکی",
+    "hex": "#1c1c1e"
+   },
+   "family": "black",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's black tailored straight trousers with front pressed creases"
+ },
+ {
+  "id": "bottom-camel-wide",
+  "slot": "bottom",
+  "layer": null,
+  "name": "شلوار گشاد شتری",
+  "category": "شلوار",
+  "colors": {
+   "primary": {
+    "name": "شتری",
+    "hex": "#b88d5f"
+   },
+   "family": "beige",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's camel brown wide-leg high-waisted trousers with front pleats"
+ },
+ {
+  "id": "bottom-cream-wide",
+  "slot": "bottom",
+  "layer": null,
+  "name": "شلوار گشاد شیری",
+  "category": "شلوار",
+  "colors": {
+   "primary": {
+    "name": "شیری",
+    "hex": "#ece4d2"
+   },
+   "family": "white",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's cream off-white wide-leg linen trousers, high-waisted"
+ },
+ {
+  "id": "bottom-grey-wool",
+  "slot": "bottom",
+  "layer": null,
+  "name": "شلوار فاستونی طوسی",
+  "category": "شلوار",
+  "colors": {
+   "primary": {
+    "name": "طوسی",
+    "hex": "#7b7d82"
+   },
+   "family": "grey",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 3,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's mid-grey wool tailored straight trousers"
+ },
+ {
+  "id": "bottom-black-pleated-skirt",
+  "slot": "bottom",
+  "layer": null,
+  "name": "دامن پلیسه مشکی",
+  "category": "دامن",
+  "colors": {
+   "primary": {
+    "name": "مشکی",
+    "hex": "#1c1c1e"
+   },
+   "family": "black",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 76,
+  "prompt": "a women's black pleated midi skirt, elastic waist"
+ },
+ {
+  "id": "bottom-camel-aline-skirt",
+  "slot": "bottom",
+  "layer": null,
+  "name": "دامن کلوش شتری",
+  "category": "دامن",
+  "colors": {
+   "primary": {
+    "name": "شتری",
+    "hex": "#b88d5f"
+   },
+   "family": "beige",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 74,
+  "prompt": "a women's camel brown A-line midi skirt"
+ },
+ {
+  "id": "bottom-denim-skirt",
+  "slot": "bottom",
+  "layer": null,
+  "name": "دامن جین بلند",
+  "category": "دامن",
+  "colors": {
+   "primary": {
+    "name": "آبی جین",
+    "hex": "#4d6a92"
+   },
+   "family": "blue",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "length_cm": 80,
+  "prompt": "a women's mid-blue denim long straight midi skirt with front buttons"
+ },
+ {
+  "id": "bottom-olive-cargo",
+  "slot": "bottom",
+  "layer": null,
+  "name": "شلوار کارگو زیتونی",
+  "category": "شلوار",
+  "colors": {
+   "primary": {
+    "name": "زیتونی",
+    "hex": "#5b6142"
+   },
+   "family": "green",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's olive green cargo trousers with side pockets, relaxed fit"
+ },
+ {
+  "id": "bottom-navy-wide",
+  "slot": "bottom",
+  "layer": null,
+  "name": "شلوار گشاد سرمه‌ای",
+  "category": "شلوار",
+  "colors": {
+   "primary": {
+    "name": "سرمه‌ای",
+    "hex": "#252c47"
+   },
+   "family": "navy",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's navy blue wide-leg crepe trousers, high-waisted"
+ },
+ {
+  "id": "dress-black-midi",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن میدی مشکی ساده",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "مشکی",
+    "hex": "#1c1c1e"
+   },
+   "family": "black",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 115,
+  "prompt": "a women's plain black long-sleeve midi dress, round neck, straight cut"
+ },
+ {
+  "id": "dress-navy-shirtdress",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن مردانه‌مدل سرمه‌ای",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "سرمه‌ای",
+    "hex": "#26304f"
+   },
+   "family": "navy",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "length_cm": 112,
+  "prompt": "a women's navy blue long-sleeve button-front shirt dress, midi length, with a self-tie belt"
+ },
+ {
+  "id": "dress-camel-knit",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن بافت شتری",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "شتری",
+    "hex": "#b98a5a"
+   },
+   "family": "beige",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 4,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 112,
+  "prompt": "a women's camel brown ribbed knit long-sleeve midi sweater dress"
+ },
+ {
+  "id": "dress-floral-midi",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن گل‌ریز صورتی",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "صورتی",
+    "hex": "#d9a3aa"
+   },
+   "family": "pink",
+   "is_neutral": false
+  },
+  "pattern": "floral",
+  "formality": 3,
+  "warmth": 1,
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "length_cm": 115,
+  "prompt": "a women's soft pink small floral print midi dress, long sleeves, flowing"
+ },
+ {
+  "id": "dress-sage-linen",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن کتان سبز مریمی",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "سبز مریمی",
+    "hex": "#9caf88"
+   },
+   "family": "green",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 1,
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "length_cm": 115,
+  "prompt": "a women's sage green linen midi dress, short sleeves, relaxed fit"
+ },
+ {
+  "id": "dress-burgundy-wrap",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن کرپ زرشکی",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "زرشکی",
+    "hex": "#6d1f2c"
+   },
+   "family": "red",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 115,
+  "prompt": "a women's burgundy wine-red long-sleeve wrap midi dress"
+ },
+ {
+  "id": "dress-denim-shirt",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن جین",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "آبی جین",
+    "hex": "#5d7aa0"
+   },
+   "family": "blue",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "length_cm": 110,
+  "prompt": "a women's chambray blue denim long-sleeve button-front shirt dress, midi length"
+ },
+ {
+  "id": "dress-grey-knit",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن بافت طوسی",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "طوسی",
+    "hex": "#8e8e92"
+   },
+   "family": "grey",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 4,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 108,
+  "prompt": "a women's heather grey knit long-sleeve sweater dress, knee length, turtleneck"
+ },
+ {
+  "id": "dress-white-linen",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن کتان سفید",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "سفید",
+    "hex": "#f4f2ec"
+   },
+   "family": "white",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 1,
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "length_cm": 115,
+  "prompt": "a women's white linen midi dress, short sleeves, smocked waist"
+ },
+ {
+  "id": "dress-polka-navy",
+  "slot": "full_body",
+  "layer": null,
+  "name": "پیراهن خال‌خالی سرمه‌ای",
+  "category": "پیراهن",
+  "colors": {
+   "primary": {
+    "name": "سرمه‌ای",
+    "hex": "#26304f"
+   },
+   "family": "navy",
+   "is_neutral": true
+  },
+  "pattern": "other",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "length_cm": 115,
+  "prompt": "a women's navy blue midi dress with small white polka dots, long sleeves"
+ },
+ {
+  "id": "outer-camel-coat",
+  "slot": "top",
+  "layer": "outer",
+  "name": "پالتو شتری",
+  "category": "پالتو",
+  "colors": {
+   "primary": {
+    "name": "شتری",
+    "hex": "#b88d5f"
+   },
+   "family": "beige",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 5,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 105,
+  "prompt": "a women's camel wool long coat, notch lapels, single-breasted, worn open"
+ },
+ {
+  "id": "outer-black-blazer",
+  "slot": "top",
+  "layer": "outer",
+  "name": "کت تک مشکی",
+  "category": "کت",
+  "colors": {
+   "primary": {
+    "name": "مشکی",
+    "hex": "#1c1c1e"
+   },
+   "family": "black",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 72,
+  "prompt": "a women's black single-breasted tailored blazer, worn open"
+ },
+ {
+  "id": "outer-beige-trench",
+  "slot": "top",
+  "layer": "outer",
+  "name": "بارانی بژ",
+  "category": "بارانی",
+  "colors": {
+   "primary": {
+    "name": "بژ",
+    "hex": "#cdb48e"
+   },
+   "family": "beige",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 3,
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "length_cm": 105,
+  "prompt": "a women's classic beige double-breasted trench coat with belt, worn open"
+ },
+ {
+  "id": "outer-denim-jacket",
+  "slot": "top",
+  "layer": "outer",
+  "name": "کت جین",
+  "category": "کت",
+  "colors": {
+   "primary": {
+    "name": "آبی جین",
+    "hex": "#5d7aa0"
+   },
+   "family": "blue",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn"
+  ],
+  "length_cm": 56,
+  "prompt": "a women's mid-blue classic denim jacket, worn open"
+ },
+ {
+  "id": "outer-cream-cardigan",
+  "slot": "top",
+  "layer": "outer",
+  "name": "ژاکت بلند کرم",
+  "category": "ژاکت",
+  "colors": {
+   "primary": {
+    "name": "کرم",
+    "hex": "#e9dfc8"
+   },
+   "family": "beige",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 3,
+  "seasons": [
+   "spring",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 78,
+  "prompt": "a women's cream long knit cardigan with no buttons, worn open"
+ },
+ {
+  "id": "outer-grey-coat",
+  "slot": "top",
+  "layer": "outer",
+  "name": "پالتو طوسی",
+  "category": "پالتو",
+  "colors": {
+   "primary": {
+    "name": "طوسی",
+    "hex": "#7b7d82"
+   },
+   "family": "grey",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 4,
+  "warmth": 5,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's mid-grey wool long coat, worn open"
+ },
+ {
+  "id": "outer-black-leather",
+  "slot": "top",
+  "layer": "outer",
+  "name": "کاپشن چرم مشکی",
+  "category": "کاپشن",
+  "colors": {
+   "primary": {
+    "name": "مشکی",
+    "hex": "#1c1c1e"
+   },
+   "family": "black",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 3,
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "length_cm": 56,
+  "prompt": "a women's black leather biker jacket, worn open"
+ },
+ {
+  "id": "outer-olive-utility",
+  "slot": "top",
+  "layer": "outer",
+  "name": "کاپشن کتان زیتونی",
+  "category": "کاپشن",
+  "colors": {
+   "primary": {
+    "name": "زیتونی",
+    "hex": "#5b6142"
+   },
+   "family": "green",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 1,
+  "warmth": 3,
+  "seasons": [
+   "spring",
+   "autumn"
+  ],
+  "length_cm": 68,
+  "prompt": "a women's olive green cotton utility field jacket with chest pockets, worn open"
+ },
+ {
+  "id": "outer-burgundy-cardigan",
+  "slot": "top",
+  "layer": "outer",
+  "name": "ژاکت زرشکی",
+  "category": "ژاکت",
+  "colors": {
+   "primary": {
+    "name": "زرشکی",
+    "hex": "#6d1f2c"
+   },
+   "family": "red",
+   "is_neutral": false
+  },
+  "pattern": "solid",
+  "formality": 2,
+  "warmth": 3,
+  "seasons": [
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 64,
+  "prompt": "a women's burgundy wine-red knit button cardigan, worn open"
+ },
+ {
+  "id": "outer-cream-manteau",
+  "slot": "top",
+  "layer": "outer",
+  "name": "مانتو کتان شیری",
+  "category": "مانتو",
+  "colors": {
+   "primary": {
+    "name": "شیری",
+    "hex": "#ece4d2"
+   },
+   "family": "white",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer"
+  ],
+  "length_cm": 100,
+  "prompt": "a women's long cream linen open-front coat (Iranian manteau style), long sleeves, knee length, worn open"
+ },
+ {
+  "id": "outer-black-manteau",
+  "slot": "top",
+  "layer": "outer",
+  "name": "مانتو بلند مشکی",
+  "category": "مانتو",
+  "colors": {
+   "primary": {
+    "name": "مشکی",
+    "hex": "#1c1c1e"
+   },
+   "family": "black",
+   "is_neutral": true
+  },
+  "pattern": "solid",
+  "formality": 3,
+  "warmth": 2,
+  "seasons": [
+   "spring",
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "length_cm": 105,
+  "prompt": "a women's long black crepe open-front coat (Iranian manteau style), long sleeves, below-knee length, worn open"
+ }
+]

@@ -26,7 +26,11 @@ function toggleClass(on: boolean, variant: Variant, size: Size, sliding: boolean
         ? "text-foreground"
         : "text-muted-foreground hover:text-foreground"
       : on
-        ? "bg-secondary text-foreground"
+        ? // Project change: on the paper theme bg-secondary was too faint to tell
+          // pressed from not, so a pressed outline toggle is filled solid.
+          variant === "outline"
+          ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90"
+          : "bg-secondary text-foreground"
         : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
   );
 }

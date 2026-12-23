@@ -15,10 +15,11 @@ import { Input, Field } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
 import type { Item } from "../types";
 import { VIEW_LABEL, WEAR_ON } from "../lib/labels";
-import { uploadPhoto, type PhotoUpload } from "../lib/store";
+import { uploadPhoto, linkSet, type PhotoUpload } from "../lib/store";
 
 export type PhotoTarget =
-  | { kind: "new" }
+  /** `setWith`: the new piece is the other half of this item's set (a suit). */
+  | { kind: "new"; wearOn?: (typeof WEAR_ON)[number]["value"]; setWith?: Item }
   /** `photo` is the photo shown in the editor: the item's own, or one of its views. */
   | { kind: "item"; item: Item; photo: string };
 
@@ -58,7 +59,7 @@ export function PhotoDialog({ target, onClose, onDone }: {
   useEffect(() => {
     if (!target) return;
     setFile(null); setMode("process"); setModeTouched(false); setAction("replace"); setView("back");
-    setWearOn("top"); setName(""); setCategory(""); setLength(""); setElapsed(0);
+    setWearOn(target.kind === "new" && target.wearOn ? target.wearOn : "top"); setName(""); setCategory(""); setLength(""); setElapsed(0);
   }, [target]);
 
   useEffect(() => {
@@ -84,6 +85,7 @@ export function PhotoDialog({ target, onClose, onDone }: {
     setBusy(true); setElapsed(0);
     try {
       const res = await uploadPhoto(file, o);
+      if (target.kind === "new" && target.setWith) await linkSet(res.item, target.setWith.id, true);
       toast({
         title: isNew ? "لباس اضافه شد" : action === "replace" ? "عکس عوض شد" : "عکس اضافه شد",
         description: isNew ? "رنگ، دسته و برچسب‌ها را در کمد بررسی کنید." : undefined,
@@ -111,7 +113,11 @@ export function PhotoDialog({ target, onClose, onDone }: {
     <Dialog
       open={Boolean(target)} onOpenChange={(o) => !o && !busy && onClose()}
       title={isNew ? "افزودن لباس" : "عکس تازه"}
-      description={isNew ? "یک عکس از لباس، ترجیحاً روی همان چوب‌لباسی همیشگی." : target?.kind === "item" ? target.item.name : undefined}
+      description={isNew
+        ? target?.kind === "new" && target.setWith
+          ? `تکه‌ی دیگرِ ست «${target.setWith.name}»، تنها روی همان چوب‌لباسی همیشگی.`
+          : "یک عکس از لباس، ترجیحاً روی همان چوب‌لباسی همیشگی."
+        : target?.kind === "item" ? target.item.name : undefined}
       footer={footer} className="max-h-full overflow-y-auto"
     >
       {busy ? (

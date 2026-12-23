@@ -1,0 +1,303 @@
+{
+ "bottom-black-pleated-skirt": {
+  "canvas_cm": 86.4,
+  "size_cm": {
+   "h": 76,
+   "w": 57.7
+  }
+ },
+ "bottom-black-tailored": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 36.8
+  }
+ },
+ "bottom-camel-aline-skirt": {
+  "canvas_cm": 84.1,
+  "size_cm": {
+   "h": 74,
+   "w": 47.6
+  }
+ },
+ "bottom-camel-wide": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 49.9
+  }
+ },
+ "bottom-cream-wide": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 44.3
+  }
+ },
+ "bottom-dark-jeans": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 37.8
+  }
+ },
+ "bottom-denim-skirt": {
+  "canvas_cm": 90.9,
+  "size_cm": {
+   "h": 80,
+   "w": 55.0
+  }
+ },
+ "bottom-grey-wool": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 37.5
+  }
+ },
+ "bottom-light-wide-jeans": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 45.1
+  }
+ },
+ "bottom-navy-wide": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 48.6
+  }
+ },
+ "bottom-olive-cargo": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 47.4
+  }
+ },
+ "dress-black-midi": {
+  "canvas_cm": 130.7,
+  "size_cm": {
+   "h": 115,
+   "w": 60.0
+  }
+ },
+ "dress-burgundy-wrap": {
+  "canvas_cm": 130.7,
+  "size_cm": {
+   "h": 115,
+   "w": 58.9
+  }
+ },
+ "dress-camel-knit": {
+  "canvas_cm": 127.3,
+  "size_cm": {
+   "h": 112,
+   "w": 70.4
+  }
+ },
+ "dress-denim-shirt": {
+  "canvas_cm": 125.0,
+  "size_cm": {
+   "h": 110,
+   "w": 48.9
+  }
+ },
+ "dress-floral-midi": {
+  "canvas_cm": 130.7,
+  "size_cm": {
+   "h": 115,
+   "w": 57.7
+  }
+ },
+ "dress-grey-knit": {
+  "canvas_cm": 122.7,
+  "size_cm": {
+   "h": 108,
+   "w": 60.9
+  }
+ },
+ "dress-navy-shirtdress": {
+  "canvas_cm": 127.3,
+  "size_cm": {
+   "h": 112,
+   "w": 52.0
+  }
+ },
+ "dress-polka-navy": {
+  "canvas_cm": 130.7,
+  "size_cm": {
+   "h": 115,
+   "w": 54.5
+  }
+ },
+ "dress-sage-linen": {
+  "canvas_cm": 130.7,
+  "size_cm": {
+   "h": 115,
+   "w": 62.2
+  }
+ },
+ "dress-white-linen": {
+  "canvas_cm": 130.7,
+  "size_cm": {
+   "h": 115,
+   "w": 62.8
+  }
+ },
+ "outer-beige-trench": {
+  "canvas_cm": 119.3,
+  "size_cm": {
+   "h": 105,
+   "w": 62.6
+  }
+ },
+ "outer-black-blazer": {
+  "canvas_cm": 81.8,
+  "size_cm": {
+   "h": 72,
+   "w": 55.5
+  }
+ },
+ "outer-black-leather": {
+  "canvas_cm": 63.6,
+  "size_cm": {
+   "h": 56,
+   "w": 44.7
+  }
+ },
+ "outer-black-manteau": {
+  "canvas_cm": 119.3,
+  "size_cm": {
+   "h": 105,
+   "w": 56.1
+  }
+ },
+ "outer-burgundy-cardigan": {
+  "canvas_cm": 72.7,
+  "size_cm": {
+   "h": 64,
+   "w": 47.8
+  }
+ },
+ "outer-camel-coat": {
+  "canvas_cm": 119.3,
+  "size_cm": {
+   "h": 105,
+   "w": 52.6
+  }
+ },
+ "outer-cream-cardigan": {
+  "canvas_cm": 88.6,
+  "size_cm": {
+   "h": 78,
+   "w": 53.6
+  }
+ },
+ "outer-cream-manteau": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 56.8
+  }
+ },
+ "outer-denim-jacket": {
+  "canvas_cm": 63.6,
+  "size_cm": {
+   "h": 56,
+   "w": 43.1
+  }
+ },
+ "outer-grey-coat": {
+  "canvas_cm": 113.6,
+  "size_cm": {
+   "h": 100,
+   "w": 57.0
+  }
+ },
+ "outer-olive-utility": {
+  "canvas_cm": 77.3,
+  "size_cm": {
+   "h": 68,
+   "w": 53.0
+  }
+ },
+ "top-black-turtleneck": {
+  "canvas_cm": 70.5,
+  "size_cm": {
+   "h": 62,
+   "w": 53.0
+  }
+ },
+ "top-breton": {
+  "canvas_cm": 72.7,
+  "size_cm": {
+   "h": 64,
+   "w": 49.2
+  }
+ },
+ "top-burgundy-knit": {
+  "canvas_cm": 70.5,
+  "size_cm": {
+   "h": 62,
+   "w": 53.3
+  }
+ },
+ "top-camel-knit": {
+  "canvas_cm": 70.5,
+  "size_cm": {
+   "h": 62,
+   "w": 52.5
+  }
+ },
+ "top-cream-cable": {
+  "canvas_cm": 72.7,
+  "size_cm": {
+   "h": 64,
+   "w": 49.5
+  }
+ },
+ "top-grey-tee": {
+  "canvas_cm": 72.7,
+  "size_cm": {
+   "h": 64,
+   "w": 53.3
+  }
+ },
+ "top-ivory-silk": {
+  "canvas_cm": 75.0,
+  "size_cm": {
+   "h": 66,
+   "w": 54.9
+  }
+ },
+ "top-lightblue-oxford": {
+  "canvas_cm": 81.8,
+  "size_cm": {
+   "h": 72,
+   "w": 51.8
+  }
+ },
+ "top-sage-blouse": {
+  "canvas_cm": 75.0,
+  "size_cm": {
+   "h": 66,
+   "w": 52.4
+  }
+ },
+ "top-terracotta": {
+  "canvas_cm": 73.1,
+  "size_cm": {
+   "h": 64,
+   "w": 64.3
+  }
+ },
+ "top-white-shirt": {
+  "canvas_cm": 81.8,
+  "size_cm": {
+   "h": 72,
+   "w": 52.7
+  }
+ }
+}

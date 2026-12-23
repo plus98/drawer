@@ -3,7 +3,7 @@
 // with dozens of tops. The filter narrows what to match from.
 
 import { useState } from "react";
-import { Shuffle, Shirt, Lock, LockOpen, Bookmark, Check } from "lucide-react";
+import { Shuffle, Shirt, Lock, LockOpen, Bookmark, Check, Pencil, ArrowUpDown, Plus } from "lucide-react";
 import { cn, fa } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,13 +12,14 @@ import { useToast } from "@/components/ui/toast";
 import type { Slot } from "../types";
 import { SLOTS, scoreOutfit, outfitKey } from "../lib/scoring";
 import { idsOfOutfit } from "../lib/recommend";
-import { store, active, itemsOf, builderOpts, saveOutfit, logWear, changed } from "../lib/store";
+import { store, active, itemsOf, builderOpts, saveOutfit, logWear, changed, setTucked } from "../lib/store";
 import { isActive, type Filter } from "../lib/filters";
-import { builderUi, candidates, choose, cycle, ensureOutfit, openInBuilder, rankFor, shuffle, suggestions, toggleLock } from "../lib/builder";
+import { builderUi, candidates, choose, cycle, ensureOutfit, openInBuilder, rankFor, shuffle, suggestions, toggleLock, useInOutfit } from "../lib/builder";
 import { SLOT_LABEL } from "../lib/labels";
 import { Stage } from "../components/Stage";
 import { FilterBar } from "../components/FilterBar";
 import { Score, ScoreChip, Reasons, OutfitCard, outfitLabel, piecesOf } from "../components/bits";
+import { ItemSheet } from "../components/ItemSheet";
 
 const SHOW_FIRST = 12;
 const b = store.builder;
@@ -79,12 +80,19 @@ function SlotPicker({ slot }: { slot: Slot }) {
   );
 }
 
-export function Builder() {
+/** `editId` (from #/build/<id>) opens that piece's editor in a drawer, without leaving the outfit. */
+export function Builder({ editId }: { editId?: string }) {
   const { toast } = useToast();
   const [name, setName] = useState("");
   ensureOutfit();
   const cur = itemsOf(b.outfit);
   const pieces = piecesOf(cur);
+  // The other half of a suit that is not on yet.
+  const missingSetPieces = [...new Map(pieces.flatMap((p) => (p.set_with || [])
+    .filter((id) => !pieces.some((q) => q.id === id))
+    .map((id) => store.byId.get(id))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x) && !x!.archived)
+    .map((x) => [x.id, x] as const))).values()];
   const { score, reasons } = scoreOutfit(cur, builderOpts());
   const key = outfitKey(b.outfit);
   const isSaved = store.saved.some((o) => outfitKey(o.slots) === key);
@@ -103,17 +111,45 @@ export function Builder() {
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
       <section className="flex flex-col gap-6 lg:sticky lg:top-20">
         <Card className="flex flex-col gap-4 p-4">
-          <Stage outfit={cur} onCycle={cycle} guides className="mx-auto max-w-md" />
-          <p className="text-center text-xs text-muted-foreground">روی هر تکه بزنید تا گزینه‌ی خوب بعدی بیاید.</p>
-          <ul className="flex flex-col gap-1 text-sm">
+          <Stage outfit={cur} onCycle={cycle} guides tucked={b.tucked} className="mx-auto max-w-md" />
+          {cur.top && cur.bottom && (
+            <Button
+              variant="outline" size="sm" className="h-11 self-center" aria-pressed={b.tucked} onClick={() => setTucked(!b.tucked)}
+              title="کدام جلو باشد: بالاتنه روی پایین‌تنه، یا داخل آن"
+            >
+              <ArrowUpDown strokeWidth={1.5} aria-hidden />
+              {b.tucked ? "بالاتنه داخل پایین‌تنه" : "بالاتنه روی پایین‌تنه"}
+            </Button>
+          )}
+          <p className="text-center text-xs text-muted-foreground">روی هر تکه بزنید تا گزینه‌ی خوب بعدی بیاید. برای ویرایش، روی نامش در فهرست زیر بزنید.</p>
+          <ul className="flex flex-col text-sm" aria-label="تکه‌های این ست">
             {pieces.map((it) => (
-              <li key={it.id} className="flex items-center gap-2">
-                <span className="size-3 shrink-0 rounded-full border border-border" style={{ background: it.colors.primary.hex }} />
-                <span className="truncate">{it.name}</span>
-                {it.size_cm && <span className="ms-auto shrink-0 text-muted-foreground">{fa(Math.round(it.size_cm.h))} سانتی‌متر</span>}
+              <li key={it.id}>
+                <a
+                  href={`#/build/${encodeURIComponent(it.id)}`} title={`ویرایش «${it.name}»`}
+                  className={cn(
+                    "flex min-h-11 items-center gap-2 rounded-md px-2 transition-colors duration-(--motion) hover:bg-accent",
+                    editId === it.id && "bg-accent",
+                  )}
+                >
+                  <span className="size-3 shrink-0 rounded-full border border-border" style={{ background: it.colors.primary.hex }} />
+                  <span className="truncate">{it.name}</span>
+                  {it.size_cm && <span className="ms-auto shrink-0 text-muted-foreground">{fa(Math.round(it.size_cm.h))} سانتی‌متر</span>}
+                  <Pencil className={cn("size-4 shrink-0 text-muted-foreground", !it.size_cm && "ms-auto")} strokeWidth={1.5} aria-label="ویرایش" />
+                </a>
               </li>
             ))}
           </ul>
+          {missingSetPieces.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {missingSetPieces.map((m) => (
+                <Button key={m.id} variant="secondary" size="sm" className="h-11" onClick={() => useInOutfit(m.id)} title="تکه‌ی دیگرِ همین ست را بگذار">
+                  <Plus strokeWidth={1.5} aria-hidden />
+                  ست کاملش: {m.name}
+                </Button>
+              ))}
+            </div>
+          )}
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" title="همه‌ی تکه‌های قفل‌نشده را با ترکیبی خوب عوض کن"
               onClick={() => { if (!shuffle()) toast({ title: filtering ? "با این قفل‌ها و فیلترها ترکیب دیگری نیست" : "با این قفل‌ها ترکیب دیگری نیست" }); }}>
@@ -173,6 +209,7 @@ export function Builder() {
           )}
         </Card>
       </section>
+      <ItemSheet item={editId ? store.byId.get(editId) : undefined} onClose={() => { location.hash = "#/build"; }} />
     </div>
   );
 }

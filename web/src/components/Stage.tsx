@@ -34,8 +34,9 @@ const H = VIEW.y1 - VIEW.y0;
 const pct = (v: number, span: number) => `${(v / span) * 100}%`;
 const ORDER: Slot[] = ["bottom", "top", "dress", "outer"]; // back to front
 const Z: Record<Slot, string> = { bottom: "z-10", top: "z-20", dress: "z-20", outer: "z-30" };
+const Z_TUCKED: Record<Slot, string> = { ...Z, top: "z-10", bottom: "z-20" }; // top tucked into the bottom
 
-function Piece({ slot, item, onCycle, centered }: { slot: Slot; item: Item; onCycle?: (s: Slot) => void; centered: boolean }) {
+function Piece({ slot, item, onCycle, centered, tucked }: { slot: Slot; item: Item; onCycle?: (s: Slot) => void; centered: boolean; tucked: boolean }) {
   const canvas = item.canvas_cm || FALLBACK_CANVAS[slot];
   const size = item.size_cm || { w: canvas * 0.5, h: canvas * 0.88 };
   const cx = slot === "outer" ? CENTER.outer : centered ? W / 2 : CENTER.main;
@@ -55,7 +56,7 @@ function Piece({ slot, item, onCycle, centered }: { slot: Slot; item: Item; onCy
       }}
     />
   );
-  const cls = cn("absolute block", Z[slot]);
+  const cls = cn("absolute block", (tucked ? Z_TUCKED : Z)[slot]);
   if (!onCycle) return <div className={cls} style={box}>{art}</div>;
   return (
     <button
@@ -68,11 +69,13 @@ function Piece({ slot, item, onCycle, centered }: { slot: Slot; item: Item; onCy
   );
 }
 
-export function Stage({ outfit, onCycle, guides = false, small = false, className }: {
+export function Stage({ outfit, onCycle, guides = false, small = false, tucked = false, className }: {
   outfit: Partial<Outfit>;
   onCycle?: (slot: Slot) => void;
   guides?: boolean;
   small?: boolean;
+  /** The top is drawn behind the bottom (tucked in) instead of over it. */
+  tucked?: boolean;
   className?: string;
 }) {
   // Cards without a layer centre the outfit; the builder keeps room for one.
@@ -85,7 +88,7 @@ export function Stage({ outfit, onCycle, guides = false, small = false, classNam
           <span className="absolute end-2 top-0 text-xs text-muted-foreground">{label}</span>
         </div>
       ))}
-      {ORDER.map((s) => outfit[s] && <Piece key={s} slot={s} item={outfit[s]!} onCycle={onCycle} centered={centered} />)}
+      {ORDER.map((s) => outfit[s] && <Piece key={s} slot={s} item={outfit[s]!} onCycle={onCycle} centered={centered} tucked={tucked} />)}
       {!outfit.outer && onCycle && (
         <button
           type="button" onClick={() => onCycle("outer")}

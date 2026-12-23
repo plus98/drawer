@@ -1,8 +1,8 @@
 // The shell: navigation (top bar on wide screens, bottom bar on phones) and
-// hash routes: #/today, #/closet, #/closet/<id>, #/build, #/outfits.
+// hash routes: #/today, #/closet, #/closet/<id>, #/build[/<id>], #/outfits, #/shop.
 
 import { useEffect, useState } from "react";
-import { CalendarDays, Shirt, Layers, Bookmark, ServerOff } from "lucide-react";
+import { CalendarDays, Shirt, Layers, Bookmark, ShoppingBag, ServerOff } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BottomNav } from "@/components/ui/bottom-nav";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -13,12 +13,14 @@ import { Today } from "./views/Today";
 import { Closet } from "./views/Closet";
 import { Builder } from "./views/Builder";
 import { Outfits } from "./views/Outfits";
+import { Shop } from "./views/Shop";
 
 const ROUTES = [
   { value: "today", label: "امروز", icon: CalendarDays },
   { value: "closet", label: "کمد", icon: Shirt },
   { value: "build", label: "ست‌ساز", icon: Layers },
   { value: "outfits", label: "ست‌ها", icon: Bookmark },
+  { value: "shop", label: "خرید", icon: ShoppingBag },
 ];
 
 function useRoute() {
@@ -52,8 +54,9 @@ export default function App() {
   if (store.error) view = <EmptyState icon={ServerOff} title="سرور در دسترس نیست" description={store.error} />;
   else if (!store.loaded) view = <Loading />;
   else if (route.name === "closet") view = <Closet openId={route.arg} />;
-  else if (route.name === "build") view = <Builder />;
+  else if (route.name === "build") view = <Builder editId={route.arg} />;
   else if (route.name === "outfits") view = <Outfits />;
+  else if (route.name === "shop") view = <Shop />;
   else view = <Today />;
 
   return (

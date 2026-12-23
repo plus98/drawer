@@ -36,8 +36,42 @@ export interface Item {
   views?: { id: string; view: string | null; image: string; thumb: string; original?: string }[];
   /** Added from the app and not yet tagged in detail. */
   needs_tagging?: boolean;
-  size_cm?: { w: number; h: number };
-  canvas_cm?: number;
+  size_cm?: { w: number; h: number } | null;
+  canvas_cm?: number | null;
+  /** The catalogue image (ironed, front view, made by an image model), if any.
+   *  image/thumb/size_cm/canvas_cm above are whichever picture is shown. */
+  ai?: (Picture & { created?: string }) | null;
+  /** The real photo's cut-out, always. */
+  real?: Picture;
+  showing?: "ai" | "real";
+  /** "real": show the real photo even though a catalogue image exists. */
+  photo_pref?: "real" | null;
+  /** A length the person typed (cm); every picture is drawn to it. */
+  length_cm?: number | null;
+  /** Other pieces of the same set (a suit's jacket and trousers), both ways. */
+  set_with?: string[];
+}
+
+export interface Picture {
+  image: string;
+  thumb?: string;
+  size_cm?: { w: number; h: number } | null;
+  canvas_cm?: number | null;
+}
+
+/** GET /api/catalog: the catalogue-image job (app/server.py, CatalogJobs). */
+export interface CatalogStatus {
+  running: boolean;
+  total: number;
+  done: number;
+  failed: number;
+  /** Item ids still to be made in this run or the next. */
+  queue: string[];
+  missing_queued: boolean;
+  error: string | null;
+  has_key: boolean;
+  with_ai: number;
+  items: number;
 }
 
 /** An outfit as item ids, as stored by the server. */
