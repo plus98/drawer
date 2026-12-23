@@ -37,6 +37,11 @@ photo one tap away (`photo_pref`). From the app: «کمد» → «عکس کات�
 photos get one automatically. The key is saved in `data/settings.json` by the
 app, or read from `GAPGPT_API_KEY` in `.env` (ignored by git) when developing.
 
+To give another copy the same images without making them again,
+`tools/catalog_pack.py export build/Kamad-catalog-pack.zip` and import the file
+there with «وارد کردن بسته». The pack shows the person's clothes: send it
+privately, never commit or publish it.
+
 ## Phone and iPad
 
 `app/launch.py` listens on the home network as well (`--local-only` to stop

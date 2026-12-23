@@ -82,6 +82,8 @@ http://localhost:8765
 لباس‌های تازه خودشان عکس کاتالوگی می‌گیرند. عکس واقعی هر لباس سر جایش می‌ماند: در صفحه‌ی لباس
 بین «کاتالوگی» و «عکس واقعی» انتخاب کنید، یا اگر عکسی خوب نشد «ساخت دوباره» را بزنید.
 عکس‌ها برای ساخت به GapGPT فرستاده می‌شوند.
+اگر فایل «Kamad-catalog-pack.zip» برایتان فرستاده‌اند، به کلید نیازی نیست: در همان پنجره
+«وارد کردن بسته» را بزنید و فایل را انتخاب کنید. چند دقیقه طول می‌کشد.
 
 نکته‌ها
 -------
@@ -101,7 +103,7 @@ def copy_app(out: Path):
     for f in ("server.py", "launch.py", "update.py"):
         shutil.copy2(ROOT / "app" / f, out / "app" / f)
     (out / "tools").mkdir(exist_ok=True)
-    for f in ("add_photo.py", "process_images.py", "build_catalog.py", "catalog_image.py", "source_jpgs.py", "TAGGING.md"):
+    for f in ("add_photo.py", "process_images.py", "build_catalog.py", "catalog_image.py", "catalog_pack.py", "source_jpgs.py", "TAGGING.md"):
         shutil.copy2(ROOT / "tools" / f, out / "tools" / f)
     dist = ROOT / "web" / "dist"
     if not (dist / "index.html").exists():

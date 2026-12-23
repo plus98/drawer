@@ -250,6 +250,17 @@ export async function startCatalog(what: { missing?: boolean; redo?: string[] })
   void watchCatalog();
 }
 
+/** Catalogue images made on another copy of this wardrobe (tools/catalog_pack.py). */
+export async function importCatalogPack(file: File) {
+  const res = await fetch("/api/catalog-pack", { method: "POST", body: file, headers: { "Content-Type": "application/zip" } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `${res.status}`);
+  indexItems(data.items);
+  changed();
+  void watchCatalog(); // refreshes the counts
+  return data as { imported: number; unknown_photo: number; kept_newer: number };
+}
+
 /** Save the GapGPT key ("" removes it). Throws "key_refused" if GapGPT refuses it. */
 export async function saveGapgptKey(key: string) {
   const res = await fetch("/api/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gapgpt_api_key: key }) });

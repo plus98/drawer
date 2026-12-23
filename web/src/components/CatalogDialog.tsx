@@ -1,15 +1,15 @@
 // Catalogue images: the GapGPT key, and making an ironed, front-view picture of
 // every piece (tools/catalog_image.py, run by the server in the background).
 
-import { useEffect, useState } from "react";
-import { WandSparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { WandSparkles, PackageOpen } from "lucide-react";
 import { fa } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { Input, Field } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
-import { store, useStore, getSettings, saveGapgptKey, startCatalog, watchCatalog } from "../lib/store";
+import { store, useStore, getSettings, saveGapgptKey, startCatalog, watchCatalog, importCatalogPack } from "../lib/store";
 
 export const CATALOG_ERRORS: Record<string, string> = {
   no_key: "کلید GapGPT ذخیره نشده است.",
@@ -132,7 +132,42 @@ function CatalogDialog({ open, onClose }: { open: boolean; onClose: () => void }
             </div>
           </>
         )}
+        <PackImport />
       </div>
     </Dialog>
+  );
+}
+
+/** A pack of catalogue images made on another computer (tools/catalog_pack.py): no key needed. */
+function PackImport() {
+  const { toast } = useToast();
+  const input = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  async function pick(file?: File) {
+    if (!file) return;
+    setBusy(true);
+    try {
+      const r = await importCatalogPack(file);
+      toast({
+        title: r.imported ? `${fa(r.imported)} عکس کاتالوگی وارد شد` : "عکس تازه‌ای در این بسته نبود",
+        description: r.unknown_photo ? `${fa(r.unknown_photo)} عکس مال لباس‌هایی بود که اینجا نیستند یا عکسشان عوض شده.` : undefined,
+        variant: r.imported ? "success" : "default",
+      });
+    } catch (e) {
+      toast({ title: e instanceof Error && e.message === "not_a_pack" ? "این فایل بسته‌ی عکس کاتالوگی نیست" : "بسته وارد نشد؛ سرور روشن است؟", variant: "error" });
+    } finally {
+      setBusy(false);
+      if (input.current) input.current.value = "";
+    }
+  }
+  return (
+    <div className="flex flex-col items-start gap-2 border-t border-border pt-4">
+      <p className="text-sm text-muted-foreground">بسته‌ی عکس‌های کاتالوگی از کامپیوتر دیگری دارید؟ بدون کلید و هزینه واردش کنید؛ ممکن است چند دقیقه طول بکشد.</p>
+      <input ref={input} type="file" accept=".zip,application/zip" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
+      <Button variant="outline" size="sm" className="h-11" disabled={busy} onClick={() => input.current?.click()}>
+        <PackageOpen strokeWidth={1.5} aria-hidden />
+        {busy ? "در حال وارد کردن…" : "وارد کردن بسته"}
+      </Button>
+    </div>
   );
 }

@@ -424,6 +424,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.upload_photo()
         if self.path.split("?")[0] == "/api/settings":
             return self.save_settings()
+        if self.path.split("?")[0] == "/api/catalog-pack":
+            return self.import_catalog_pack()
         self.route("post") or self.send_json({"error": "not found"}, 404)
 
     def do_PATCH(self):
@@ -520,6 +522,34 @@ class Handler(SimpleHTTPRequestHandler):
         settings["gapgpt_api_key"] = key
         write_settings(settings)
         self.send_json({"gapgpt_key": bool(gapgpt_key()), "key_hint": key[-4:] if key else None, "checked": checked})
+
+    def import_catalog_pack(self):
+        """POST /api/catalog-pack with a pack from tools/catalog_pack.py as the body:
+        catalogue images made on another copy of this wardrobe."""
+        length = int(self.headers.get("Content-Length", 0))
+        if not 0 < length <= 300 * 1024 * 1024:
+            self.rfile.read(length)
+            return self.send_json({"error": "the pack must be 1 byte to 300 MB"}, 413)
+        with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as f:
+            f.write(self.rfile.read(length))
+        try:
+            with PIPELINE_LOCK:
+                run = subprocess.run([str(PIPELINE_PYTHON), str(ROOT / "tools" / "catalog_pack.py"), "import", f.name],
+                                     capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                     timeout=900, cwd=ROOT, env={**pipeline_env(), "WARDROBE_PROCESSED": str(PROCESSED)})
+        finally:
+            Path(f.name).unlink(missing_ok=True)
+        if run.returncode != 0:
+            lines = (run.stderr or run.stdout).strip().splitlines()
+            return self.send_json({"error": lines[-1] if lines else "failed"}, 422)
+        result = json.loads(run.stdout.strip().splitlines()[-1])
+        with DB_LOCK:
+            conn = db()
+            try:
+                result["items"] = load_items(conn)
+            finally:
+                conn.close()
+        self.send_json(result)
 
     def api_get_catalog(self, conn, _id, _body):
         items = [i for i in load_items(conn) if not i["archived"]]
